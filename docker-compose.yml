@@ -1,0 +1,66 @@
+# ============================================================
+# 码上作业 CodeHive - 一键 Docker Compose 部署
+# 使用：docker compose up -d --build
+# 访问：http://localhost          （演示账号见 README.md，密码均为 123456）
+# ============================================================
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: codehive-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: codehive123
+      MYSQL_DATABASE: online_homework
+      TZ: Asia/Shanghai
+    ports:
+      - "3307:3306"          # 宿主机可用 3307 连接容器内 MySQL，便于排查
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./docker/mysql/my.cnf:/etc/mysql/conf.d/my.cnf:ro
+      # 首次启动自动建表并导入全量测试数据
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./sql/data.sql:/docker-entrypoint-initdb.d/02-data.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 8s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+  backend:
+    build:
+      context: .
+      dockerfile: docker/backend/Dockerfile
+    image: codehive-backend:latest
+    container_name: codehive-backend
+    restart: unless-stopped
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: online_homework
+      DB_USER: root
+      DB_PASSWORD: codehive123
+      SERVER_PORT: 8080
+      JWT_SECRET: codehive-online-homework-jwt-secret-2026
+      TZ: Asia/Shanghai
+    depends_on:
+      mysql:
+        condition: service_healthy
+    expose:
+      - "8080"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    image: codehive-frontend:latest
+    container_name: codehive-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  mysql_data:
+    driver: local

@@ -1,0 +1,23 @@
+# 构建与依赖产物
+backend/target/
+frontend/node_modules/
+frontend/dist/
+*.jar
+*.war
+
+# IDE / 编辑器
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# 系统与日志
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+
+# 环境变量
+.env
+.env.local

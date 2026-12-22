@@ -1,0 +1,14 @@
+# 构建上下文排除项（减小镜像上下文体积、避免宿主机产物污染镜像）
+.git
+.gitignore
+.idea
+.vscode
+node_modules
+**/node_modules
+backend/target
+frontend/dist
+docs
+docker-compose.yml
+README.md
+*.md
+*.log
