@@ -175,7 +175,7 @@ online-homework/
 
 > 前置条件：已安装 Docker 24+（含 `docker compose` 插件），可访问 Docker Hub。
 >
-> **说明**：开发机未安装 Docker 引擎，`docker-compose.yml` 与 Dockerfile 已完成编写并通过 YAML 语法校验，但未在开发机实机执行 `docker compose up`。仓库中的运行截图与测试数据来自本地 JDK 25 + MySQL（3307 端口）+ Vite 环境，答辩演示前请在装有 Docker 的机器上执行一次 `docker compose up -d --build` 验证。
+> **说明**：Docker 部署已在本机实机验证（2026-12-30，Windows 11 + Docker Desktop 4.103.0 / Docker Engine 29.10.2 + WSL2）：执行 `docker compose up -d --build` 后，`codehive-mysql`（healthy）、`codehive-backend`、`codehive-frontend`（healthy）三个容器均正常启动，访问 `http://localhost` 可打开系统登录页，管理员账号 `admin / 123456` 经 Nginx 反向代理登录返回 200；仓库中的运行截图与测试数据来自本地 JDK 25 + MySQL（3307 端口）+ Vite 环境。
 
 ```bash
 cd online-homework
